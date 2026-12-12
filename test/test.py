@@ -27,13 +27,34 @@ async def test_project(dut):
     dut._log.info("Test project behavior")
 
     # Set the input values you want to test
-    dut.ui_in.value = 0b00001010
-    expected = [2, 8, 2, 8]
 
+    dut.ui_in.value = 0b00000100
+    expected = [4, 4]
     for exp in expected:
         await ClockCycles(dut.clk, 1)
         await Timer(1, unit="ns")
         assert dut.uo_out.value == exp
 
+    dut.ui_in.value = 0b00001010
+    expected = [8, 2, 8, 2]
+    for exp in expected:
+        await ClockCycles(dut.clk, 1)
+        await Timer(1, unit="ns")
+        assert dut.uo_out.value == exp
+
+    dut.ui_in.value = 0b00000000
+    for _ in range(5):
+        await ClockCycles(dut.clk, 1)
+        await Timer(1, unit="ns")
+        assert dut.uo_out.value == 0
+
+    dut.ui_in.value = 0b00001111
+    expected = [4, 8, 1, 2, 4, 8, 1, 2]
+
+    for exp in expected:
+        await ClockCycles(dut.clk, 1)
+        await Timer(1, unit="ns")
+        assert dut.uo_out.value == exp
+    
     # Keep testing the module by changing the input values, waiting for
     # one or more clock cycles, and asserting the expected output values.

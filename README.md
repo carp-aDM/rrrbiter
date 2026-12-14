@@ -1,42 +1,32 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# Round Robin Arbiter
+![GDS render](https://github.com/user-attachments/assets/bcc16d46-a759-41fb-942e-4e1cce764b3b)
 
-# Tiny Tapeout Verilog Project Template
+This is a round robin arbiter built using Verilog. I decided to build it after studying collision detection in half-duplex Ethernet networks and wondering how on-chip buses handled such situations - whereas a data collision in an Ethernet network is relatively harmless (one can simply wait a period of time and try again), one within a computer or SoC could be disastrous.
 
-- [Read the documentation for project](docs/info.md)
+Refer to docs/info.md for how it works and how to test it.
 
-## What is Tiny Tapeout?
+## Testbench
+My testbench runs four test cases on `ui_in`, and checks `uo_out` each clock cycle for the expected output.
+Case 1: Request from Client 2 (`0b00000100`)
+Case 2: Requests from Clients 1 and 3 (`0b00001010`)
+Case 3: No active requests (`0b00000000`)
+Case 4: Requests from all 4 clients (`0b00001111`)
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+![Waveform](https://github.com/user-attachments/assets/194c0e6b-8337-4473-b4dd-8cd0397c9294)
 
-To learn more and get started, visit https://tinytapeout.com.
+You can also test it on an FPGA using [fpgas.online](https://fpgas.online/). Select a Tiny Tapeout FPGA emulation board and upload the .bin file in /build where it says "Upload your own bitstream". You can control `ui_in` in the INTERACT section, and monitor `uo_out` through the serial port.
+<details>
+    <summary>View screenshots</summary>
 
-## Set up your Verilog project
+![No requests](https://github.com/user-attachments/assets/223272df-6a10-400c-b1fb-27f1e7598034)
+![Requests from Clients 0 and 2](https://github.com/user-attachments/assets/f6f148c3-c2bc-44a3-8531-24ba632c2e0b)
+![Requests from all clients](https://github.com/user-attachments/assets/b8ca4610-ef04-4411-8138-d32d985a43d4)
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+</details>
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+## Setup
+1. Install the [OSS Cad Suite](https://github.com/yosyshq/oss-cad-suite-build)
+2. Run `make -B`
+3. View the waveform using Surfer
 
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+### Made with the Tiny Tapeout template.

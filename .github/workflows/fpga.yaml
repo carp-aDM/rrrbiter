@@ -6,6 +6,10 @@ on:
     # branches: none
   workflow_dispatch:
 
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 jobs:
   fpga:
     runs-on: ubuntu-24.04
